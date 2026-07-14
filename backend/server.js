@@ -1,3 +1,9 @@
+// 0. Node v18 साठी मोंगोडीबी कंपॅटिबिलिटी फिक्स (ही ओळ सर्वात वर असणे आवश्यक आहे)
+if (!global.crypto) { global.crypto = require('crypto'); }
+
+// Load Environment Variables
+require('dotenv').config();
+
 const express = require('express');
 const mongoose = require('mongoose');
 const helmet = require('helmet');

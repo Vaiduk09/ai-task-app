@@ -25,7 +25,7 @@ app.use('/api/auth', authRoutes);
 app.use('/api/tasks', taskRoutes);
 
 // 4. Database Connection
-const MONGO_URI = 'mongodb://127.0.0.1:27017/ai_task_platform';
+const MONGO_URI = process.env.MONGO_URI || 'mongodb://127.0.0.1:27017/ai_task_platform';
 mongoose.connect(MONGO_URI)
     .then(() => console.log('MongoDB connected successfully!'))
     .catch((err) => console.error('Database connection error:', err));

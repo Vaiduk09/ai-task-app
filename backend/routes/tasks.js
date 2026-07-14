@@ -5,7 +5,8 @@ const { protect } = require('../middleware/authMiddleware');
 const redis = require('redis');
 
 // Initialize Redis Client
-const redisClient = redis.createClient({ url: 'redis://127.0.0.1:6379' });
+const REDIS_URL = process.env.REDIS_URL || 'redis://127.0.0.1:6379';
+const redisClient = redis.createClient({ url: REDIS_URL });
 redisClient.connect().catch(console.error);
 
 // Create and Enqueue Task
